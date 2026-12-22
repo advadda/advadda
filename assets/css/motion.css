@@ -185,3 +185,76 @@
   .motion-preview-alt,
   .motion-gallery-caption svg { transition: none !important; transform: none !important; }
 }
+
+/* FAQ / editorial accordion — keep the native details/summary interaction. */
+.section-layout-9 :is(.faq-item, .faq-item-2) {
+  transition: border-color 280ms ease;
+}
+.section-layout-9 :is(.faq-item, .faq-item-2)[open]:not(.faq-is-closing) {
+  border-top-color: var(--color-ink);
+}
+.section-layout-9 .faq-summary:focus-visible { outline-offset: -2px; }
+.section-layout-9 .faq-summary .plus {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-size: 0;
+  color: var(--color-ink);
+  border: 1px solid var(--color-outline);
+  border-radius: 50%;
+  background: transparent;
+  transform: none;
+  transition: background-color 240ms ease, border-color 240ms ease, transform 300ms var(--motion-ease);
+}
+.section-layout-9 .faq-summary .plus::before,
+.section-layout-9 .faq-summary .plus::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+}
+.section-layout-9 .faq-summary .plus::after {
+  transform: rotate(90deg) scaleX(1);
+  transition: transform 280ms var(--motion-ease);
+}
+.section-layout-9 details[open]:not(.faq-is-closing) .plus {
+  background: var(--color-accent);
+  border-color: var(--color-ink);
+}
+.section-layout-9 details[open]:not(.faq-is-closing) .plus::after {
+  transform: rotate(90deg) scaleX(0);
+}
+.section-layout-9 .faq-summary:focus-visible .plus {
+  border-color: var(--color-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .section-layout-9 details:not([open]) .faq-summary:hover .plus,
+  .section-layout-9 .faq-is-closing .faq-summary:hover .plus {
+    background: var(--color-paper);
+    border-color: var(--color-ink);
+    transform: scale(1.06);
+  }
+}
+.section-layout-9 details.faq-is-animating {
+  overflow: hidden;
+  overflow: clip;
+}
+.section-layout-9 details[open]:not(.faq-is-closing) > .text-p-10 {
+  animation: faq-answer-in 260ms var(--motion-ease) both;
+}
+@keyframes faq-answer-in {
+  from { opacity: .35; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-layout-9 :is(.faq-item, .faq-item-2),
+  .section-layout-9 .faq-summary .plus,
+  .section-layout-9 .faq-summary .plus::after { transition: none !important; }
+  .section-layout-9 details[open] > .text-p-10 { animation: none !important; }
+}
