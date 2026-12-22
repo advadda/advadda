@@ -1,0 +1,20 @@
+:root {
+  --color-bg: #F3F3EF;
+  --color-ink: #111110;
+  --color-dark: #121211;
+  --color-accent: #4ED9F2;
+  --color-paper: #FFFFFF;
+  --color-subtle: #E9E9E3;
+  --color-border: #DEDED7;
+  --color-outline: #CFCFC7;
+  --color-text: #3F3F3A;
+  --color-muted: #55554F;
+  --color-on-dark-muted: #B4B4AC;
+  --color-dark-border: #3A3A36;
+  --color-placeholder: #2A2A27;
+  --font-display: 'Unbounded', system-ui, sans-serif;
+  --font-body: 'Onest', system-ui, sans-serif;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --container-width: 1240px;
+}

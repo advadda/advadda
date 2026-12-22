@@ -1,16 +1,54 @@
-## Hi there 👋
+# advadda — портфолио Анны Осиповой
 
-<!--
-**advadda/advadda** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Статический сайт https://advadda.ru/ на GitHub Pages: HTML, CSS, JavaScript без фреймворка и сборки.
 
-Here are some ideas to get you started:
+## Структура
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+- `index.html` — главная страница; `aromat-innovaciy.html` — существующий кейс (URL сохранён).
+- `privacy.html` — описание обработки сведений при обращении; перед публикацией необходимо подтвердить текст и применимые требования с владельцем сайта.
+- `assets/css/tokens.css` — палитра, шрифты, радиусы и ширина контейнера.
+- `assets/css/base.css` — базовые правила, состояния и адаптив.
+- `assets/css/components.css` — повторно используемые стили и варианты компонентов двух существующих страниц.
+- `assets/js/main.js` — форма и управление движением.
+- `assets/js/lead-config.js` — публичный URL обработчика. Пока пустой, работает подготовка письма и копирование текста для Telegram.
+- `img/` — исходные JPEG и оптимизированные WebP; оригиналы сохраняются для качества и Open Graph.
+- `worker/` — отдельный серверный обработчик Cloudflare Workers для автоматической отправки в Telegram.
+- `scripts/check_site.py` — проверка местных ссылок, изображений, семантики, sitemap и JSON-LD.
+
+## Локальная проверка
+
+```sh
+python3 -m http.server 8000
+python3 scripts/check_site.py
+node --check assets/js/main.js
+node --test worker/worker.test.mjs
+```
+
+Открыть http://localhost:8000. Для проверки внешних шрифтов и мобильного отображения нужны доступ к интернету и браузер. Автоматические проверки не отправляют реальные сообщения.
+
+## Автоматические заявки в Telegram
+
+GitHub Pages не запускает серверные программы; Worker разворачивается отдельно. Пока endpoint не настроен, заявка не отправляется автоматически. Сохранены запасные варианты связи.
+
+1. В Telegram создать бота через [@BotFather](https://t.me/BotFather), сохранить токен в защищённом месте. Открыть созданного бота и нажать Start. Для группы — добавить бота в группу с правом отправки сообщений.
+2. Получить ID своего чата с ботом (через официальный Bot API `getUpdates` после отправки сообщения боту, используя локальный защищённый инструмент; не вставлять токен в общий чат, публичную ссылку, репозиторий или логи). ID личного чата или группы — число; для группы обычно отрицательное.
+3. Войти в свой аккаунт Cloudflare. В каталоге `worker` установить/запустить официальный Wrangler:
+   ```sh
+   cd worker
+   npx wrangler login
+   npx wrangler deploy
+   npx wrangler secret put TELEGRAM_BOT_TOKEN
+   npx wrangler secret put TELEGRAM_CHAT_ID
+   ```
+   Ввести значения только в интерактивных запросах Wrangler или как зашифрованные Secrets в панели Cloudflare. Worker без этих секретов возвращает 503 и ничего не отправляет. Namespace rate limit должен быть уникальным в аккаунте.
+4. После развёртывания скопировать выданный HTTPS-адрес Worker. В `assets/js/lead-config.js` указать **только публичный** URL вида `https://<worker>.<account>.workers.dev/api/lead`.
+5. Проверить на сайте реальную тестовую заявку и подтвердить, что она появилась в нужном чате. Проверить сценарий ошибки и запасную отправку через почту. Для автоматической отправки надо обновить описание обработки данных и подтвердить использование Cloudflare и Telegram до публикации.
+6. При проблеме обнулить endpoint: сайт автоматически возвращается к черновикам и копированию заявки.
+
+Worker проверяет origin, метод, тип и размер запроса, обязательные поля, допустимые услуги/бюджет, honeypot и частоту обращений. Токен и ID чата никогда не отправляются в браузер. Не выводит текст заявок в логи и не хранит их в базе. CORS и rate limiting снижают риск спама, но не гарантируют защиту от целевых атак: при росте спама потребуется серверная проверка Turnstile или другой антибот-механизм.
+
+Документация: [Cloudflare Secrets](https://developers.cloudflare.com/workers/configuration/secrets/), [Rate Limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/), [Telegram Bot API](https://core.telegram.org/bots/api#sendmessage).
+
+## Публикация
+
+Основная ветка `main` обслуживает сайт. Проверить Pull Request, визуальные состояния на 320–1440 px, ссылки, форму и текст конфиденциальности. Затем объединить изменения с `main`. Файл CNAME и существующие URL оставлены без изменений.
