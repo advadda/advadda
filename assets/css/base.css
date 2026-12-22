@@ -73,7 +73,7 @@ img[width][height] { height: auto; }
 .form-copy { border: 1.5px solid var(--color-ink); color: var(--color-ink); background: transparent; cursor: pointer; }
 .form-preview { display: grid; gap: 8px; }
 .form-preview textarea { width: 100%; resize: vertical; }
-.prose { max-width: 760px; padding-block: clamp(36px, 7vw, 72px); }
+.prose { max-width: 1040px; padding-block: clamp(36px, 7vw, 72px); }
 .prose h1 { font-size: clamp(28px, 4vw, 48px); line-height: 1.15; overflow-wrap: anywhere; }
 .prose h2 { font-size: 22px; margin-top: 32px; }
 .prose p, .prose li { overflow-wrap: anywhere; }
