@@ -114,6 +114,8 @@
       form.reset();
       preview.hidden = true;
       previewText.value = '';
+      // Animation listens only to a confirmed Telegram delivery; no form data is shared.
+      form.dispatchEvent(new Event('advadda:lead-delivered'));
     } catch {
       // Do not automatically retry: a timeout can follow successful delivery.
       showPreview(data);

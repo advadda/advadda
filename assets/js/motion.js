@@ -102,3 +102,82 @@
   window.addEventListener('resize', settleAll, { passive: true });
   preference.addEventListener?.('change', settleAll);
 })();
+
+/* Living brief: checkbox selections only, never contact/message values. */
+(() => {
+  'use strict';
+  const form = document.getElementById('lead-form');
+  const panel = document.getElementById('brief-visual');
+  if (!form || !panel) return;
+  const label = panel.querySelector('#brief-visual-label');
+  const hint = panel.querySelector('#brief-visual-hint');
+  const scenes = Array.from(panel.querySelectorAll('[data-brief-scene]'));
+  const desktopHome = panel.parentElement;
+  const serviceFieldset = form.querySelector('fieldset');
+  if (!label || !hint || !scenes.length || !desktopHome || !serviceFieldset) return;
+
+  const labels = {
+    identity: 'Айдентика', site: 'Сайт', motion: 'Моушен',
+    print: 'Носители', subcontract: 'Субподряд для студии',
+    success: 'Заявка доставлена'
+  };
+  const services = Array.from(form.querySelectorAll('input[name="need"]'));
+  let order = services.filter(input => input.checked).map(input => input.value);
+  let delivered = false;
+  function show(state, title, description) {
+    panel.dataset.state = state;
+    label.textContent = title;
+    hint.textContent = description;
+    for (const scene of scenes) scene.classList.toggle('is-active', scene.dataset.briefScene === state);
+  }
+  function showSelection() {
+    order = order.filter(value => services.some(input => input.value === value && input.checked));
+    for (const input of services) {
+      if (input.checked && !order.includes(input.value)) order.push(input.value);
+    }
+    const value = order[order.length - 1];
+    if (value && Object.hasOwn(labels, value) && value !== 'success') {
+      panel.dataset.interacted = 'true';
+      show(value, labels[value], 'Можно выбрать несколько услуг.');
+    } else {
+      delete panel.dataset.interacted;
+      show('identity', 'Живой бриф', 'Выберите услугу — композиция изменится.');
+    }
+  }
+  function clearDelivery() {
+    delivered = false;
+    form.classList.remove('lead-delivered');
+  }
+  form.addEventListener('change', event => {
+    const input = event.target;
+    if (!services.includes(input)) return;
+    clearDelivery();
+    order = order.filter(value => value !== input.value);
+    if (input.checked) order.push(input.value);
+    showSelection();
+  });
+  form.addEventListener('input', () => {
+    if (delivered) { clearDelivery(); showSelection(); }
+  });
+  form.addEventListener('reset', () => {
+    // Successful delivery resets the form first, then emits its explicit event.
+    queueMicrotask(() => { if (!delivered) showSelection(); });
+  });
+  form.addEventListener('advadda:lead-delivered', () => {
+    delivered = true;
+    order = [];
+    form.classList.add('lead-delivered');
+    show('success', labels.success, 'Спасибо! Скоро свяжусь с вами.');
+  });
+
+  // On narrow layouts put feedback immediately after the service selection.
+  const stacked = window.matchMedia('(max-width: 990px)');
+  function placePanel() {
+    if (stacked.matches) serviceFieldset.after(panel);
+    else desktopHome.append(panel);
+  }
+  placePanel();
+  stacked.addEventListener?.('change', placePanel);
+  showSelection();
+  panel.hidden = false;
+})();
