@@ -15,262 +15,245 @@
 <meta name="theme-color" content="#F3F3EF">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;family=Unbounded:wght@500;600;700&amp;display=swap">
-<style>
-body{margin:0;background:#F3F3EF}
-a{color:#111110}a:hover{color:#3D3D38}
-*{box-sizing:border-box}
-.wrap{max-width:1240px;margin-left:auto;margin-right:auto;padding-left:clamp(16px,4vw,40px);padding-right:clamp(16px,4vw,40px)}
-.disp{font-family:'Unbounded',system-ui,sans-serif;letter-spacing:-0.02em}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .2s ease}
-.btn:hover{transform:translateY(-2px)}
-.nav a{text-decoration:none;font-size:15px;padding:12px 2px}
-.marquee-track{display:flex;align-items:center;gap:48px;width:max-content;animation:marquee 34s linear infinite}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.spin{animation:spin 16s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.travel{position:absolute;top:50%;margin-top:-12px;animation:travel 2.8s cubic-bezier(.7,0,.3,1) infinite alternate}
-@keyframes travel{from{left:0}to{left:calc(100% - 24px)}}
-.blink{animation:blink 1.2s steps(1) infinite}
-@keyframes blink{50%{opacity:.15}}
-details summary{cursor:pointer;list-style:none}
-details summary::-webkit-details-marker{display:none}
-details[open] .plus{transform:rotate(45deg)}
-.plus{transition:transform .2s ease}
-.chip{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #CFCFC7;border-radius:999px;font-size:15px;cursor:pointer;background:#FFFFFF}
-.chip input{position:absolute;opacity:0;width:1px;height:1px}
-.chip:has(input:checked){background:#111110;color:#F3F3EF;border-color:#111110}
-.chip:focus-within{outline:2px solid #111110;outline-offset:2px}
-input,select,textarea,button{font:inherit}
-.field{width:100%;min-height:52px;padding:14px 16px;border:1px solid #CFCFC7;border-radius:14px;background:#FFFFFF;color:#111110;font-size:16px}
-.field:focus{outline:2px solid #111110;outline-offset:1px}
-@media (prefers-reduced-motion: reduce){.marquee-track,.spin,.travel,.blink{animation:none}}
-.hdr-nav a{white-space:nowrap}
-.clink-val{min-width:0;overflow-wrap:anywhere;text-align:right}
-@media (max-width: 760px){
-.hdr-nav{order:3;flex:1 1 100%;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:0 22px!important}
-.hdr-nav::-webkit-scrollbar{display:none}
-.hdr-cta{min-height:44px!important;padding:0 18px!important;font-size:14px!important}
-.br-d{display:none}
-.badge{border-radius:16px!important;font-size:13px!important}
-.btn-row>.btn{flex:1 1 auto}
-.clink{padding:12px 16px!important}
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://advadda.ru/#anna",
+      "name": "Анна Осипова",
+      "url": "https://advadda.ru/",
+      "jobTitle": "Дизайнер",
+      "sameAs": [
+        "https://www.behance.net/advadda",
+        "https://dprofile.ru/advadda"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://advadda.ru/#website",
+      "name": "advadda",
+      "url": "https://advadda.ru/",
+      "inLanguage": "ru",
+      "author": {
+        "@id": "https://advadda.ru/#anna"
+      }
+    }
+  ]
 }
-@media (max-width: 520px){
-.logo-ring{width:116px!important;height:116px!important}
-.logo-mark{font-size:56px!important}
-.swatches{flex-wrap:wrap;gap:6px!important}
-.swatches>span{width:26px!important;height:26px!important}
-.type-aa{font-size:40px!important}
-.type-row{flex-wrap:wrap;row-gap:4px!important}
-}
-@media (max-width: 420px){
-.kv{grid-template-columns:1fr!important;gap:2px!important}
-}
-</style>
+</script>
 </head>
-<body>
-<div style="width: 100%; background: #F3F3EF; color: #111110; font-family: 'Onest', system-ui, sans-serif; font-size: 17px; line-height: 1.55">
+<body class="home">
+<a class="skip-link" href="#main-content">Перейти к содержанию</a>
+<div class="site-frame">
 
-<header style="border-bottom: 1px solid #DEDED7">
-<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 16px; padding-bottom: 16px">
-<a href="#top" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #111110; min-height: 44px">
-<span class="disp" style="font-size: 22px; font-weight: 600">advadda</span>
-<span style="width: 11px; height: 11px; border-radius: 50%; background: #4ED9F2; border: 1.5px solid #111110"></span>
+<header class="site-header">
+<div class="wrap row">
+<a href="#top" class="row-2">
+<span class="disp text-span">advadda</span>
+<span class="decor"></span>
 </a>
-<nav class="nav hdr-nav" aria-label="Разделы сайта" style="display: flex; flex-wrap: wrap; gap: 0 26px">
-<a href="#cases" style="color: #111110">Кейсы</a>
-<a href="#services" style="color: #111110">Услуги</a>
-<a href="#prices" style="color: #111110">Цены</a>
-<a href="#process" style="color: #111110">Как работаю</a>
-<a href="#studios" style="color: #111110">Студиям</a>
+<nav class="nav hdr-nav header-nav" aria-label="Разделы сайта">
+<a href="#cases" class="link">Кейсы</a>
+<a href="#services" class="link">Услуги</a>
+<a href="#prices" class="link">Цены</a>
+<a href="#process" class="link">Как работаю</a>
+<a href="#studios" class="link">Студиям</a>
 </nav>
-<a class="btn hdr-cta" href="#contact" style="background: #111110; color: #F3F3EF; min-height: 46px; padding: 0 22px; font-size: 15px">Обсудить проект</a>
+<a class="btn hdr-cta header-action" href="#contact">Обсудить проект</a>
 </div>
 </header>
+<main id="main-content" tabindex="-1">
 
-<section id="top" class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(32px, 5vw, 56px); padding-top: clamp(36px, 7vw, 72px); padding-bottom: clamp(48px, 7vw, 72px)">
-<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-<p class="badge" style="margin: 0; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid #CFCFC7; border-radius: 999px; font-size: 14px; color: #3F3F3A">
-<span style="width: 8px; height: 8px; border-radius: 50%; background: #4ED9F2; border: 1px solid #111110"></span>
+<section id="top" class="wrap section-layout">
+<div class="stack">
+<p class="badge text-p">
+<span class="decor-2"></span>
 Анна Осипова · дизайнер · работаю по всей России
 </p>
-<h1 class="disp" style="margin: 0; font-size: clamp(36px, 5vw, 70px); line-height: 1.05; font-weight: 600">Айдентика и сайт — одной <span style="background: #4ED9F2; padding: 0 0.14em; border-radius: 0.14em">живой</span> системой</h1>
-<p style="margin: 0; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.55; color: #3F3F3A; max-width: 580px">Разрабатываю фирменный стиль, сайт и анимацию <br class="br-d">под ключ — для фестивалей, культурных проектов <br class="br-d">и бизнеса. В дизайне с 2016 года: от афиш и вывесок <br class="br-d">до интерфейсов с моушном.</p>
-<div class="btn-row" style="display: flex; flex-wrap: wrap; gap: 12px">
-<a class="btn" href="#contact" style="background: #4ED9F2; color: #111110; border: 1.5px solid #111110">Обсудить проект
+<h1 class="disp heading-h1">Айдентика и сайт — одной <span class="text-span-2">живой</span> системой</h1>
+<p class="text-p-2">Разрабатываю фирменный стиль, сайт и анимацию <br class="br-d">под ключ — для фестивалей, культурных проектов <br class="br-d">и бизнеса. В дизайне с 2016 года: от афиш и вывесок <br class="br-d">до интерфейсов с моушном.</p>
+<div class="btn-row row-3">
+<a class="btn button-variant" href="#contact">Обсудить проект
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
 </a>
-<a class="btn" href="#cases" style="background: transparent; color: #111110; border: 1.5px solid #111110">Смотреть кейсы</a>
+<a class="btn button-variant-2" href="#cases">Смотреть кейсы</a>
 </div>
-<p style="margin: 0; font-size: 15px; color: #55554F">Пишите, где удобно: Telegram или почта — отвечаю быстро.</p>
+<p class="text-p-3">Пишите, где удобно: Telegram или почта — отвечаю быстро.</p>
 </div>
 
-<div aria-hidden="true" style="flex: 1 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
-<div style="grid-row: span 2; background: #4ED9F2; border: 1.5px solid #111110; border-radius: 28px; padding: 22px; min-height: 340px; position: relative; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden">
-<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em">01 · ЛОГОТИП</span>
-<div class="logo-ring" style="position: relative; align-self: center; width: 188px; height: 188px; display: flex; align-items: center; justify-content: center">
-<div class="spin" style="position: absolute; inset: 0; border: 2px dashed #111110; border-radius: 50%"></div>
-<span class="disp logo-mark" style="font-size: 92px; font-weight: 700; line-height: 1">a.</span>
+<div aria-hidden="true" class="grid">
+<div class="card">
+<span class="text-span-3">01 · ЛОГОТИП</span>
+<div class="logo-ring row-4">
+<div class="spin layout"></div>
+<span class="disp logo-mark text-span-4">a.</span>
 </div>
-<span style="font-size: 13px">знак, который узнают</span>
+<span class="text-span-5">знак, который узнают</span>
 </div>
-<div style="background: #121211; color: #F3F3EF; border-radius: 28px; padding: 22px; min-height: 164px; display: flex; flex-direction: column; justify-content: space-between">
-<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em">02 · ЦВЕТ</span>
-<div class="swatches" style="display: flex; gap: 8px">
-<span style="width: 38px; height: 38px; border-radius: 50%; background: #4ED9F2"></span>
-<span style="width: 38px; height: 38px; border-radius: 50%; background: #F3F3EF"></span>
-<span style="width: 38px; height: 38px; border-radius: 50%; background: #8C8C84"></span>
-<span style="width: 38px; height: 38px; border-radius: 50%; background: #121211; border: 1.5px solid #5A5A54"></span>
-</div>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #DEDED7; border-radius: 28px; padding: 22px; min-height: 164px; display: flex; flex-direction: column; justify-content: space-between">
-<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em">03 · ШРИФТ</span>
-<div class="type-row" style="display: flex; align-items: baseline; gap: 12px">
-<span class="disp type-aa" style="font-size: 54px; font-weight: 600; line-height: 1">Аа</span>
-<span style="font-size: 13px; color: #55554F">Unbounded<br>Onest</span>
+<div class="card-2">
+<span class="text-span-3">02 · ЦВЕТ</span>
+<div class="swatches row-5">
+<span class="text-span-6"></span>
+<span class="text-span-7"></span>
+<span class="text-span-8"></span>
+<span class="decor-3"></span>
 </div>
 </div>
-<div style="grid-column: span 2; background: #FFFFFF; border: 1px solid #DEDED7; border-radius: 28px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
-<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em">04 · САЙТ И МОУШН</span>
-<div style="border: 1px solid #DEDED7; border-radius: 14px; overflow: hidden">
-<div style="display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #DEDED7">
-<span style="width: 9px; height: 9px; border-radius: 50%; background: #CFCFC7"></span>
-<span style="width: 9px; height: 9px; border-radius: 50%; background: #CFCFC7"></span>
-<span style="width: 9px; height: 9px; border-radius: 50%; background: #CFCFC7"></span>
-</div>
-<div style="display: flex; gap: 14px; padding: 16px; align-items: center">
-<div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px">
-<span style="height: 12px; width: 78%; border-radius: 6px; background: #111110"></span>
-<span style="height: 8px; width: 92%; border-radius: 4px; background: #DEDED7"></span>
-<span style="height: 8px; width: 64%; border-radius: 4px; background: #DEDED7"></span>
-<span class="blink" style="margin-top: 6px; height: 22px; width: 92px; border-radius: 999px; background: #4ED9F2; border: 1px solid #111110"></span>
-</div>
-<span style="flex: 0 0 96px; height: 80px; border-radius: 12px; background: #121211"></span>
+<div class="card-3">
+<span class="text-span-3">03 · ШРИФТ</span>
+<div class="type-row row-6">
+<span class="disp type-aa text-span-9">Аа</span>
+<span class="text-span-10">Unbounded<br>Onest</span>
 </div>
 </div>
-<div style="position: relative; height: 24px">
-<span style="position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: #DEDED7"></span>
-<span class="travel" style="width: 24px; height: 24px; border-radius: 50%; background: #111110"></span>
+<div class="card-4">
+<span class="text-span-3">04 · САЙТ И МОУШН</span>
+<div class="layout-2">
+<div class="row-7">
+<span class="text-span-11"></span>
+<span class="text-span-11"></span>
+<span class="text-span-11"></span>
+</div>
+<div class="row-8">
+<div class="stack-2">
+<span class="text-span-12"></span>
+<span class="text-span-13"></span>
+<span class="text-span-14"></span>
+<span class="blink decor-4"></span>
+</div>
+<span class="text-span-15"></span>
+</div>
+</div>
+<div class="motion-track layout-3">
+<span class="decor-5"></span>
+<span class="travel text-span-16"></span>
 </div>
 </div>
 </div>
 </section>
 
-<section aria-label="Коротко обо мне" style="border-top: 1px solid #DEDED7; border-bottom: 1px solid #DEDED7">
-<div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 24px; padding-top: 32px; padding-bottom: 32px">
-<div><div class="disp" style="font-size: clamp(22px, 5.6vw, 32px); font-weight: 600">с 2016</div><div style="color: #55554F; font-size: 15px">в графическом и веб-дизайне</div></div>
-<div><div class="disp" style="font-size: clamp(22px, 5.6vw, 32px); font-weight: 600">8 команд</div><div style="color: #55554F; font-size: 15px">в штате: агентства, IT, культура, кино</div></div>
-<div><div class="disp" style="font-size: clamp(22px, 5.6vw, 32px); font-weight: 600">от 5 дней</div><div style="color: #55554F; font-size: 15px">до первого готового результата</div></div>
-<div><div class="disp" style="font-size: clamp(22px, 5.6vw, 32px); font-weight: 600">3 в 1</div><div style="color: #55554F; font-size: 15px">айдентика, сайт и моушн</div></div>
+<section aria-label="Коротко обо мне" class="section-layout-2">
+<div class="wrap grid-2">
+<div><div class="disp layout-4">с 2016</div><div class="layout-5">в графическом и веб-дизайне</div></div>
+<div><div class="disp layout-4">8 команд</div><div class="layout-5">в штате: агентства, IT, культура, кино</div></div>
+<div><div class="disp layout-4">от 5 дней</div><div class="layout-5">до первого готового результата</div></div>
+<div><div class="disp layout-4">3 в 1</div><div class="layout-5">айдентика, сайт и моушн</div></div>
 </div>
 </section>
 
-<section aria-label="Заказчики" style="padding-top: 28px; padding-bottom: 28px; border-bottom: 1px solid #DEDED7; overflow: hidden">
-<div class="wrap" style="margin-bottom: 14px; font-size: 14px; color: #55554F">Проекты для</div>
-<div style="overflow: hidden">
-<div class="marquee-track">
-<span class="disp" style="font-size: 22px; font-weight: 500; white-space: nowrap">НЦ «Россия»</span><span style="width: 8px; height: 8px; border-radius: 50%; background: #111110"></span>
-<span class="disp" style="font-size: 22px; font-weight: 500; white-space: nowrap">НТЦ «Газпром нефти»</span><span style="width: 8px; height: 8px; border-radius: 50%; background: #111110"></span>
-<span class="disp" style="font-size: 22px; font-weight: 500; white-space: nowrap">Дом кино</span><span style="width: 8px; height: 8px; border-radius: 50%; background: #111110"></span>
-<span class="disp" style="font-size: 22px; font-weight: 500; white-space: nowrap">Дом искусств</span><span style="width: 8px; height: 8px; border-radius: 50%; background: #111110"></span>
-<span class="disp" style="font-size: 22px; font-weight: 500; white-space: nowrap">Industry.art</span><span style="width: 8px; height: 8px; border-radius: 50%; background: #111110"></span>
-<span class="disp" style="font-size: 22px; font-weight: 500; white-space: nowrap">Первый БИТ</span><span style="width: 8px; height: 8px; border-radius: 50%; background: #111110"></span>
-<span class="disp" style="font-size: 22px; font-weight: 500; white-space: nowrap">allure</span><span style="width: 8px; height: 8px; border-radius: 50%; background: #111110"></span>
-<span class="disp" style="font-size: 22px; font-weight: 500; white-space: nowrap">НЦ «Россия»</span><span style="width: 8px; height: 8px; border-radius: 50%; background: #111110"></span>
-<span class="disp" style="font-size: 22px; font-weight: 500; white-space: nowrap">НТЦ «Газпром нефти»</span><span style="width: 8px; height: 8px; border-radius: 50%; background: #111110"></span>
-<span class="disp" style="font-size: 22px; font-weight: 500; white-space: nowrap">Дом кино</span><span style="width: 8px; height: 8px; border-radius: 50%; background: #111110"></span>
-<span class="disp" style="font-size: 22px; font-weight: 500; white-space: nowrap">Дом искусств</span><span style="width: 8px; height: 8px; border-radius: 50%; background: #111110"></span>
-<span class="disp" style="font-size: 22px; font-weight: 500; white-space: nowrap">Industry.art</span><span style="width: 8px; height: 8px; border-radius: 50%; background: #111110"></span>
-<span class="disp" style="font-size: 22px; font-weight: 500; white-space: nowrap">Первый БИТ</span><span style="width: 8px; height: 8px; border-radius: 50%; background: #111110"></span>
-<span class="disp" style="font-size: 22px; font-weight: 500; white-space: nowrap">allure</span><span style="width: 8px; height: 8px; border-radius: 50%; background: #111110"></span>
+<section aria-label="Заказчики" class="section-layout-3">
+<div class="wrap layout-6">Проекты для <button type="button" class="marquee-control" id="marquee-toggle" aria-controls="client-track" aria-pressed="false" hidden>Остановить</button></div>
+<div class="layout-7">
+<div class="marquee-track" id="client-track">
+<span class="disp text-span-17">НЦ «Россия»</span><span class="text-span-18"></span>
+<span class="disp text-span-17">НТЦ «Газпром нефти»</span><span class="text-span-18"></span>
+<span class="disp text-span-17">Дом кино</span><span class="text-span-18"></span>
+<span class="disp text-span-17">Дом искусств</span><span class="text-span-18"></span>
+<span class="disp text-span-17">Industry.art</span><span class="text-span-18"></span>
+<span class="disp text-span-17">Первый БИТ</span><span class="text-span-18"></span>
+<span class="disp text-span-17">allure</span><span class="text-span-18"></span>
+<span aria-hidden="true" class="disp text-span-17">НЦ «Россия»</span><span aria-hidden="true" class="text-span-18"></span>
+<span aria-hidden="true" class="disp text-span-17">НТЦ «Газпром нефти»</span><span aria-hidden="true" class="text-span-18"></span>
+<span aria-hidden="true" class="disp text-span-17">Дом кино</span><span aria-hidden="true" class="text-span-18"></span>
+<span aria-hidden="true" class="disp text-span-17">Дом искусств</span><span aria-hidden="true" class="text-span-18"></span>
+<span aria-hidden="true" class="disp text-span-17">Industry.art</span><span aria-hidden="true" class="text-span-18"></span>
+<span aria-hidden="true" class="disp text-span-17">Первый БИТ</span><span aria-hidden="true" class="text-span-18"></span>
+<span aria-hidden="true" class="disp text-span-17">allure</span><span aria-hidden="true" class="text-span-18"></span>
 </div>
 </div>
 </section>
 
-<section id="cases" style="background: #121211; color: #F3F3EF; padding-top: clamp(56px, 9vw, 96px); padding-bottom: clamp(56px, 9vw, 96px)">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
-<span style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: #4ED9F2">КЕЙСЫ</span>
-<h2 class="disp" style="margin: 0; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.08; font-weight: 600">Задача → решение → результат</h2>
-<p style="margin: 0; color: #B4B4AC">Четыре проекта, по которым видно, как я думаю. Полные кейсы <br class="br-d">с процессом — по клику.</p>
+<section id="cases" class="section-layout-4">
+<div class="wrap stack-3">
+<div class="row-9">
+<div class="stack-4">
+<span class="text-span-19">КЕЙСЫ</span>
+<h2 class="disp heading-h2">Задача → решение → результат</h2>
+<p class="text-p-4">Четыре проекта, по которым видно, как я думаю. Полные кейсы <br class="br-d">с процессом — по клику.</p>
 </div>
-<a href="https://www.behance.net/advadda" style="color: #F3F3EF; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; min-height: 44px">Все работы на Behance
+<a href="https://www.behance.net/advadda" class="row-10">Все работы на Behance
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg>
 </a>
 </div>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr)); gap: 48px 32px">
+<div class="grid-3">
 
-<article style="display: flex; flex-direction: column; gap: 18px">
-<img loading="lazy" decoding="async" src="img/game.jpg" alt="Логотип игры «Доставить за 60 секунд» и её стартовый экран на смартфоне" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 24px; background: #2A2A27">
-<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
-<span style="padding: 4px 12px; border: 1px solid #3A3A36; border-radius: 999px">Интерфейс</span>
-<span style="padding: 4px 12px; border: 1px solid #3A3A36; border-radius: 999px">Моушн</span>
-<span style="padding: 4px 12px; border: 1px solid #3A3A36; border-radius: 999px">НЦ «Россия»</span>
+<article class="case-card">
+<img loading="lazy" decoding="async" src="img/game.webp" srcset="img/game-480.webp 480w, img/game.webp 778w" sizes="(max-width: 1030px) calc(100vw - 32px), 564px" width="778" height="507" alt="Логотип игры «Доставить за 60 секунд» и её стартовый экран на смартфоне" class="project-image">
+<div class="row-11">
+<span class="text-span-20">Интерфейс</span>
+<span class="text-span-20">Моушн</span>
+<span class="text-span-20">НЦ «Россия»</span>
 </div>
-<h3 class="disp" style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 600">Игра «Доставить за 60 секунд»</h3>
-<dl style="margin: 0; display: grid; gap: 10px; font-size: 16px">
-<div class="kv" style="display: grid; grid-template-columns: 96px 1fr; gap: 12px"><dt style="color: #A5A59D">Задача</dt><dd style="margin: 0">Игра для посетителей, которая затягивает с первых секунд и держит темп одной минуты.</dd></div>
-<div class="kv" style="display: grid; grid-template-columns: 96px 1fr; gap: 12px"><dt style="color: #A5A59D">Решение</dt><dd style="margin: 0">Логотип с секундомером, яркие экраны и анимация, которая подгоняет игрока.</dd></div>
-<div class="kv" style="display: grid; grid-template-columns: 96px 1fr; gap: 12px"><dt style="color: #A5A59D">Результат</dt><dd style="margin: 0"><span>≈1 500 игр за дни выставки, в среднем 3 попытки на посетителя</span></dd></div>
+<h3 class="disp heading-h3">Игра «Доставить за 60 секунд»</h3>
+<dl class="grid-4">
+<div class="kv grid-5"><dt class="text-dt">Задача</dt><dd class="text-dd">Игра для посетителей, которая затягивает с первых секунд и держит темп одной минуты.</dd></div>
+<div class="kv grid-5"><dt class="text-dt">Решение</dt><dd class="text-dd">Логотип с секундомером, яркие экраны и анимация, которая подгоняет игрока.</dd></div>
+<div class="kv grid-5"><dt class="text-dt">Результат</dt><dd class="text-dd"><span>≈1 500 игр за дни выставки, в среднем 3 попытки на посетителя</span></dd></div>
 </dl>
-<a href="https://www.behance.net/gallery/249636387/dizajn-i-animacija-igrovogo-interfejsa-dlja-ncrossija" style="align-self: flex-start; color: #F3F3EF; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; min-height: 44px">Подробнее на Behance
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg>
-</a>
-</article>
-
-<article style="display: flex; flex-direction: column; gap: 18px">
-<img loading="lazy" decoding="async" src="img/festival.jpg" alt="Сцена городского фестиваля семьи и творчества с логотипом фестиваля, флагами и баннерами" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 24px; background: #2A2A27">
-<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
-<span style="padding: 4px 12px; border: 1px solid #3A3A36; border-radius: 999px">Айдентика</span>
-<span style="padding: 4px 12px; border: 1px solid #3A3A36; border-radius: 999px">Носители</span>
-<span style="padding: 4px 12px; border: 1px solid #3A3A36; border-radius: 999px">Событие</span>
-</div>
-<h3 class="disp" style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 600">Городской фестиваль семьи и творчества</h3>
-<dl style="margin: 0; display: grid; gap: 10px; font-size: 16px">
-<div class="kv" style="display: grid; grid-template-columns: 96px 1fr; gap: 12px"><dt style="color: #A5A59D">Задача</dt><dd style="margin: 0">Единый образ городского события, который читается и со сцены, и в соцсетях.</dd></div>
-<div class="kv" style="display: grid; grid-template-columns: 96px 1fr; gap: 12px"><dt style="color: #A5A59D">Решение</dt><dd style="margin: 0">Яркий логотип и графика на сцене, флагах, баннерах и в соцсетях.</dd></div>
-<div class="kv" style="display: grid; grid-template-columns: 96px 1fr; gap: 12px"><dt style="color: #A5A59D">Результат</dt><dd style="margin: 0"><span> айдентика на 30+ носителях, ≈2 000 гостей за день</span></dd></div>
-</dl>
-<a href="https://www.behance.net/gallery/226215173/brend-ajdentika-festivalja" style="align-self: flex-start; color: #F3F3EF; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; min-height: 44px">Подробнее на Behance
+<a href="https://www.behance.net/gallery/249636387/dizajn-i-animacija-igrovogo-interfejsa-dlja-ncrossija" class="row-12">Подробнее на Behance
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg>
 </a>
 </article>
 
-<article style="display: flex; flex-direction: column; gap: 18px">
-<img loading="lazy" decoding="async" src="img/gift-cover.jpg" alt="Открытая чёрная коробка набора «Аромат инноваций» со свечами в каменных формах и крупный план свечей" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 24px; background: #2A2A27">
-<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
-<span style="padding: 4px 12px; border: 1px solid #3A3A36; border-radius: 999px">Упаковка</span>
-<span style="padding: 4px 12px; border: 1px solid #3A3A36; border-radius: 999px">Мерч</span>
-<span style="padding: 4px 12px; border: 1px solid #3A3A36; border-radius: 999px">НТЦ «Газпром нефти»</span>
+<article class="case-card">
+<img loading="lazy" decoding="async" src="img/festival.webp" srcset="img/festival-480.webp 480w, img/festival.webp 778w" sizes="(max-width: 1030px) calc(100vw - 32px), 564px" width="778" height="507" alt="Сцена городского фестиваля семьи и творчества с логотипом фестиваля, флагами и баннерами" class="project-image">
+<div class="row-11">
+<span class="text-span-20">Айдентика</span>
+<span class="text-span-20">Носители</span>
+<span class="text-span-20">Событие</span>
 </div>
-<h3 class="disp" style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 600">Подарочный набор «Аромат инноваций»</h3>
-<dl style="margin: 0; display: grid; gap: 10px; font-size: 16px">
-<div class="kv" style="display: grid; grid-template-columns: 96px 1fr; gap: 12px"><dt style="color: #A5A59D">Задача</dt><dd style="margin: 0">Новогодний подарок научно-техническому центру, который говорит о науке, а не о ёлках.</dd></div>
-<div class="kv" style="display: grid; grid-template-columns: 96px 1fr; gap: 12px"><dt style="color: #A5A59D">Решение</dt><dd style="margin: 0">Чёрная коробка с линиями-данными, свечи в «каменных» формах, вкладыш на двух языках.</dd></div>
-<div class="kv" style="display: grid; grid-template-columns: 96px 1fr; gap: 12px"><dt style="color: #A5A59D">Результат</dt><dd style="margin: 0"><span>300 наборов для сотрудников и партнёров, 6 недель от брифа до тиража</span></dd></div>
+<h3 class="disp heading-h3">Городской фестиваль семьи и творчества</h3>
+<dl class="grid-4">
+<div class="kv grid-5"><dt class="text-dt">Задача</dt><dd class="text-dd">Единый образ городского события, который читается и со сцены, и в соцсетях.</dd></div>
+<div class="kv grid-5"><dt class="text-dt">Решение</dt><dd class="text-dd">Яркий логотип и графика на сцене, флагах, баннерах и в соцсетях.</dd></div>
+<div class="kv grid-5"><dt class="text-dt">Результат</dt><dd class="text-dd"><span> айдентика на 30+ носителях, ≈2 000 гостей за день</span></dd></div>
 </dl>
-<a class="btn" href="aromat-innovaciy.html" style="align-self: flex-start; background: #4ED9F2; color: #111110; min-height: 48px; padding: 0 22px; font-size: 15px">Смотреть кейс
+<a href="https://www.behance.net/gallery/226215173/brend-ajdentika-festivalja" class="row-12">Подробнее на Behance
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg>
+</a>
+</article>
+
+<article class="case-card">
+<img loading="lazy" decoding="async" src="img/gift-cover.webp" srcset="img/gift-cover-480.webp 480w, img/gift-cover.webp 1200w" sizes="(max-width: 1030px) calc(100vw - 32px), 564px" width="1200" height="800" alt="Открытая чёрная коробка набора «Аромат инноваций» со свечами в каменных формах и крупный план свечей" class="project-image">
+<div class="row-11">
+<span class="text-span-20">Упаковка</span>
+<span class="text-span-20">Мерч</span>
+<span class="text-span-20">НТЦ «Газпром нефти»</span>
+</div>
+<h3 class="disp heading-h3">Подарочный набор «Аромат инноваций»</h3>
+<dl class="grid-4">
+<div class="kv grid-5"><dt class="text-dt">Задача</dt><dd class="text-dd">Новогодний подарок научно-техническому центру, который говорит о науке, а не о ёлках.</dd></div>
+<div class="kv grid-5"><dt class="text-dt">Решение</dt><dd class="text-dd">Чёрная коробка с линиями-данными, свечи в «каменных» формах, вкладыш на двух языках.</dd></div>
+<div class="kv grid-5"><dt class="text-dt">Результат</dt><dd class="text-dd"><span>300 наборов для сотрудников и партнёров, 6 недель от брифа до тиража</span></dd></div>
+</dl>
+<a class="btn button-variant-3" href="aromat-innovaciy.html">Смотреть кейс
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
 </a>
 </article>
 
-<article style="display: flex; flex-direction: column; gap: 18px">
-<img loading="lazy" decoding="async" src="img/rjcda.jpg" alt="Главная страница сайта агентства по развитию российско-японского сотрудничества на десктопе и в узкой версии" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 24px; background: #2A2A27">
-<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
-<span style="padding: 4px 12px; border: 1px solid #3A3A36; border-radius: 999px">Веб</span>
-<span style="padding: 4px 12px; border: 1px solid #3A3A36; border-radius: 999px">Tilda</span>
-<span style="padding: 4px 12px; border: 1px solid #3A3A36; border-radius: 999px">Многостраничный сайт</span>
+<article class="case-card">
+<img loading="lazy" decoding="async" src="img/rjcda.webp" srcset="img/rjcda-480.webp 480w, img/rjcda.webp 778w" sizes="(max-width: 1030px) calc(100vw - 32px), 564px" width="778" height="507" alt="Главная страница сайта агентства по развитию российско-японского сотрудничества на десктопе и в узкой версии" class="project-image">
+<div class="row-11">
+<span class="text-span-20">Веб</span>
+<span class="text-span-20">Tilda</span>
+<span class="text-span-20">Многостраничный сайт</span>
 </div>
-<h3 class="disp" style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 600">Сайт агентства российско-японского сотрудничества</h3>
-<dl style="margin: 0; display: grid; gap: 10px; font-size: 16px">
-<div class="kv" style="display: grid; grid-template-columns: 96px 1fr; gap: 12px"><dt style="color: #A5A59D">Задача</dt><dd style="margin: 0">Объяснить двум аудиториям — российским и японским компаниям — чем помогает агентство.</dd></div>
-<div class="kv" style="display: grid; grid-template-columns: 96px 1fr; gap: 12px"><dt style="color: #A5A59D">Решение</dt><dd style="margin: 0">Многостраничный сайт на Tilda: крупная типографика, оранжевый акцент и блог про бизнес с Японией.</dd></div>
-<div class="kv" style="display: grid; grid-template-columns: 96px 1fr; gap: 12px"><dt style="color: #A5A59D">Результат</dt><dd style="margin: 0"><span>Сайт запущен за 4 недели, блог агентство ведёт само</span></dd></div>
+<h3 class="disp heading-h3">Сайт агентства российско-японского сотрудничества</h3>
+<dl class="grid-4">
+<div class="kv grid-5"><dt class="text-dt">Задача</dt><dd class="text-dd">Объяснить двум аудиториям — российским и японским компаниям — чем помогает агентство.</dd></div>
+<div class="kv grid-5"><dt class="text-dt">Решение</dt><dd class="text-dd">Многостраничный сайт на Tilda: крупная типографика, оранжевый акцент и блог про бизнес с Японией.</dd></div>
+<div class="kv grid-5"><dt class="text-dt">Результат</dt><dd class="text-dd"><span>Сайт запущен за 4 недели, блог агентство ведёт само</span></dd></div>
 </dl>
-<a href="https://www.behance.net/advadda" style="align-self: flex-start; color: #F3F3EF; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; min-height: 44px">Подробнее на Behance
+<a href="https://www.behance.net/advadda" class="row-12">Подробнее на Behance
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg>
 </a>
 </article>
@@ -279,242 +262,242 @@ input,select,textarea,button{font:inherit}
 </div>
 </section>
 
-<section id="services" class="wrap" style="padding-top: clamp(56px, 9vw, 96px); padding-bottom: clamp(32px, 5vw, 48px); display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
-<span style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: #55554F">УСЛУГИ</span>
-<h2 class="disp" style="margin: 0; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.08; font-weight: 600">Что я делаю</h2>
-<p style="margin: 0; color: #3F3F3A">Каждую часть можно заказать отдельно, но сильнее всего они работают вместе: один дизайнер держит всю систему и не теряет её по пути.</p>
+<section id="services" class="wrap section-layout-5">
+<div class="stack-5">
+<span class="text-span-21">УСЛУГИ</span>
+<h2 class="disp heading-h2">Что я делаю</h2>
+<p class="text-p-5">Каждую часть можно заказать отдельно, но сильнее всего они работают вместе: один дизайнер держит всю систему и не теряет её по пути.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px">
-<div style="background: #FFFFFF; border: 1px solid #DEDED7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<span style="width: 52px; height: 52px; border-radius: 50%; background: #4ED9F2; border: 1.5px solid #111110; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="5"></circle><rect x="12" y="7" width="9" height="10" rx="1.5"></rect></svg></span>
-<h3 class="disp" style="margin: 0; font-size: 21px; font-weight: 600">Айдентика</h3>
-<p style="margin: 0; color: #3F3F3A; font-size: 16px">Логотип, цвета, шрифты, графический язык и гайдлайн — чтобы бренд узнавали на любом носителе.</p>
+<div class="grid-6">
+<div class="card-5">
+<span class="row-13"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="5"></circle><rect x="12" y="7" width="9" height="10" rx="1.5"></rect></svg></span>
+<h3 class="disp heading-h3-2">Айдентика</h3>
+<p class="text-p-6">Логотип, цвета, шрифты, графический язык и гайдлайн — чтобы бренд узнавали на любом носителе.</p>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #DEDED7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<span style="width: 52px; height: 52px; border-radius: 50%; background: #4ED9F2; border: 1.5px solid #111110; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18M7 13h6M7 16h4"></path></svg></span>
-<h3 class="disp" style="margin: 0; font-size: 21px; font-weight: 600">Сайты и лендинги</h3>
-<p style="margin: 0; color: #3F3F3A; font-size: 16px">Дизайн в Figma с адаптивом. Соберу на Tilda или передам разработчику понятные макеты.</p>
+<div class="card-5">
+<span class="row-13"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18M7 13h6M7 16h4"></path></svg></span>
+<h3 class="disp heading-h3-2">Сайты и лендинги</h3>
+<p class="text-p-6">Дизайн в Figma с адаптивом. Соберу на Tilda или передам разработчику понятные макеты.</p>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #DEDED7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<span style="width: 52px; height: 52px; border-radius: 50%; background: #4ED9F2; border: 1.5px solid #111110; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c3-6 6-6 9 0s6 6 9 0"></path></svg></span>
-<h3 class="disp" style="margin: 0; font-size: 21px; font-weight: 600">Моушн</h3>
-<p style="margin: 0; color: #3F3F3A; font-size: 16px">Анимация логотипа, интерфейсов и соцсетей. Живая айдентика выделяет на фоне статичных конкурентов.</p>
+<div class="card-5">
+<span class="row-13"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c3-6 6-6 9 0s6 6 9 0"></path></svg></span>
+<h3 class="disp heading-h3-2">Моушн</h3>
+<p class="text-p-6">Анимация логотипа, интерфейсов и соцсетей. Живая айдентика выделяет на фоне статичных конкурентов.</p>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #DEDED7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<span style="width: 52px; height: 52px; border-radius: 50%; background: #4ED9F2; border: 1.5px solid #111110; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="13" height="16" rx="1.5"></rect><path d="M4 7v12a2 2 0 0 0 2 2h10"></path></svg></span>
-<h3 class="disp" style="margin: 0; font-size: 21px; font-weight: 600">Носители</h3>
-<p style="margin: 0; color: #3F3F3A; font-size: 16px">Афиши, полиграфия, наружная реклама, вывески, соцсети. Готовлю файлы к печати и производству.</p>
-</div>
-</div>
-</section>
-
-<section aria-labelledby="audience-title" class="wrap" style="padding-top: clamp(32px, 5vw, 48px); padding-bottom: clamp(56px, 9vw, 96px); display: flex; flex-direction: column; gap: 32px">
-<h2 id="audience-title" class="disp" style="margin: 0; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; font-weight: 600">С кем я работаю чаще всего</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
-<div style="border-top: 2px solid #111110; padding-top: 20px; display: flex; flex-direction: column; gap: 10px">
-<span class="disp" style="font-size: 15px; font-weight: 600">01</span>
-<h3 style="margin: 0; font-size: 20px; font-weight: 600">Фестивали и события</h3>
-<p style="margin: 0; color: #3F3F3A; font-size: 16px">Айдентика и все носители к дате открытия: афиши, навигация, соцсети, мерч. Жёсткие сроки — моя привычная среда.</p>
-</div>
-<div style="border-top: 2px solid #111110; padding-top: 20px; display: flex; flex-direction: column; gap: 10px">
-<span class="disp" style="font-size: 15px; font-weight: 600">02</span>
-<h3 style="margin: 0; font-size: 20px; font-weight: 600">Культурные и грантовые проекты</h3>
-<p style="margin: 0; color: #3F3F3A; font-size: 16px">Визуал для заявки, носители и сайт проекта, материалы для отчёта перед фондом. Работала с учреждениями культуры и институтом креативных индустрий.</p>
-</div>
-<div style="border-top: 2px solid #111110; padding-top: 20px; display: flex; flex-direction: column; gap: 10px">
-<span class="disp" style="font-size: 15px; font-weight: 600">03</span>
-<h3 style="margin: 0; font-size: 20px; font-weight: 600">Бизнес и сервисы</h3>
-<p style="margin: 0; color: #3F3F3A; font-size: 16px">Стиль и сайт, которые объясняют ценность продукта и ведут к заявке, а не просто «красиво».</p>
+<div class="card-5">
+<span class="row-13"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="13" height="16" rx="1.5"></rect><path d="M4 7v12a2 2 0 0 0 2 2h10"></path></svg></span>
+<h3 class="disp heading-h3-2">Носители</h3>
+<p class="text-p-6">Афиши, полиграфия, наружная реклама, вывески, соцсети. Готовлю файлы к печати и производству.</p>
 </div>
 </div>
 </section>
 
-<section id="prices" style="background: #E9E9E3; padding-top: clamp(56px, 9vw, 96px); padding-bottom: clamp(56px, 9vw, 96px)">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
-<span style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: #55554F">ЦЕНЫ</span>
-<h2 class="disp" style="margin: 0; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.08; font-weight: 600">Понятные пакеты</h2>
-<p style="margin: 0; color: #3F3F3A">Стоимость и сроки фиксируем до старта. Точный расчёт — после короткого брифа.</p>
+<section aria-labelledby="audience-title" class="wrap section-layout-6">
+<h2 id="audience-title" class="disp heading-h2-2">С кем я работаю чаще всего</h2>
+<div class="grid-7">
+<div class="stack-6">
+<span class="disp text-span-22">01</span>
+<h3 class="heading-h3-3">Фестивали и события</h3>
+<p class="text-p-6">Айдентика и все носители к дате открытия: афиши, навигация, соцсети, мерч. Жёсткие сроки — моя привычная среда.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 16px; align-items: stretch">
-
-<div style="background: #FFFFFF; border: 1px solid #D4D4CC; border-radius: 28px; padding: clamp(24px, 4vw, 32px); display: flex; flex-direction: column; gap: 22px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<h3 class="disp" style="margin: 0; font-size: 22px; font-weight: 600">Старт</h3>
-<p style="margin: 0; color: #55554F; font-size: 15px">Логотип или лендинг — на выбор</p>
+<div class="stack-6">
+<span class="disp text-span-22">02</span>
+<h3 class="heading-h3-3">Культурные и грантовые проекты</h3>
+<p class="text-p-6">Визуал для заявки, носители и сайт проекта, материалы для отчёта перед фондом. Работала с учреждениями культуры и институтом креативных индустрий.</p>
 </div>
-<div class="disp" style="font-size: clamp(28px, 7vw, 34px); font-weight: 600">от 25 000 ₽</div>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; flex-grow: 1">
-<li style="display: flex; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 20px; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Логотип с мини-гайдом или лендинг до 3 блоков</li>
-<li style="display: flex; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 20px; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Адаптив под мобильные</li>
-<li style="display: flex; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 20px; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Срок — от 5 дней</li>
-<li style="display: flex; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 20px; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>2 раунда правок</li>
-</ul>
-<a class="btn" href="#contact" style="background: transparent; color: #111110; border: 1.5px solid #111110">Выбрать «Старт»</a>
+<div class="stack-6">
+<span class="disp text-span-22">03</span>
+<h3 class="heading-h3-3">Бизнес и сервисы</h3>
+<p class="text-p-6">Стиль и сайт, которые объясняют ценность продукта и ведут к заявке, а не просто «красиво».</p>
 </div>
-
-<div style="background: #121211; color: #F3F3EF; border-radius: 28px; padding: clamp(24px, 4vw, 32px); display: flex; flex-direction: column; gap: 22px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
-<h3 class="disp" style="margin: 0; font-size: 22px; font-weight: 600">Система</h3>
-<span style="font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: #4ED9F2; color: #111110">Оптимально для запуска</span>
-</div>
-<p style="margin: 0; color: #B4B4AC; font-size: 15px">Айдентика + лендинг под ключ</p>
-</div>
-<div class="disp" style="font-size: clamp(28px, 7vw, 34px); font-weight: 600">от 60 000 ₽</div>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; flex-grow: 1">
-<li style="display: flex; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ED9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 20px; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Логотип и визуальный язык</li>
-<li style="display: flex; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ED9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 20px; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Гайдлайн по стилю</li>
-<li style="display: flex; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ED9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 20px; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Лендинг до 5 блоков</li>
-<li style="display: flex; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ED9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 20px; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Адаптив и базовая анимация</li>
-<li style="display: flex; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ED9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 20px; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Срок — от 10 дней, 3 раунда правок</li>
-</ul>
-<a class="btn" href="#contact" style="background: #4ED9F2; color: #111110">Выбрать «Систему»</a>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #D4D4CC; border-radius: 28px; padding: clamp(24px, 4vw, 32px); display: flex; flex-direction: column; gap: 22px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<h3 class="disp" style="margin: 0; font-size: 22px; font-weight: 600">Полный цикл</h3>
-<p style="margin: 0; color: #55554F; font-size: 15px">Система, сайт и сложная анимация</p>
-</div>
-<div class="disp" style="font-size: clamp(28px, 7vw, 34px); font-weight: 600">от 120 000 ₽</div>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; flex-grow: 1">
-<li style="display: flex; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 20px; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Всё из «Системы»</li>
-<li style="display: flex; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 20px; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Многостраничный сайт</li>
-<li style="display: flex; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 20px; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Сложная анимация интерфейсов</li>
-<li style="display: flex; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 20px; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Анализ конкурентов и аудитории</li>
-<li style="display: flex; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 20px; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Срок — от 14 дней, до 5 раундов правок в рамках концепции</li>
-</ul>
-<a class="btn" href="#contact" style="background: transparent; color: #111110; border: 1.5px solid #111110">Выбрать «Полный цикл»</a>
-</div>
-
-</div>
-<p style="margin: 0; font-size: 16px; color: #3F3F3A">Нужна отдельная задача — афиша, презентация, вывеска, оформление соцсетей? <a href="#contact" style="color: #111110; font-weight: 600">Напишите</a>, пришлю расчёт.</p>
 </div>
 </section>
 
-<section id="process" class="wrap" style="padding-top: clamp(56px, 9vw, 96px); padding-bottom: clamp(56px, 9vw, 96px); display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
-<span style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: #55554F">КАК РАБОТАЮ</span>
-<h2 class="disp" style="margin: 0; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.08; font-weight: 600">Четыре шага без сюрпризов</h2>
+<section id="prices" class="section-layout-7">
+<div class="wrap stack-7">
+<div class="stack-5">
+<span class="text-span-21">ЦЕНЫ</span>
+<h2 class="disp heading-h2">Понятные пакеты</h2>
+<p class="text-p-5">Стоимость и сроки фиксируем до старта. Точный расчёт — после короткого брифа.</p>
 </div>
-<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px">
-<li style="background: #FFFFFF; border: 1px solid #DEDED7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<span class="disp" style="align-self: flex-start; font-size: 15px; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: #4ED9F2; border: 1.5px solid #111110">01</span>
-<h3 style="margin: 0; font-size: 20px; font-weight: 600">Бриф</h3>
-<p style="margin: 0; color: #3F3F3A; font-size: 16px">Короткий созвон или анкета: цели, аудитория, сроки, бюджет.</p>
+<div class="grid-8">
+
+<div class="card-6">
+<div class="stack-8">
+<h3 class="disp heading-h3-4">Старт</h3>
+<p class="text-p-7">Логотип или лендинг — на выбор</p>
+</div>
+<div class="disp layout-8">от 25 000 ₽</div>
+<ul class="stack-9">
+<li class="row-14"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Логотип с мини-гайдом или лендинг до 3 блоков</li>
+<li class="row-14"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Адаптив под мобильные</li>
+<li class="row-14"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Срок — от 5 дней</li>
+<li class="row-14"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>2 раунда правок</li>
+</ul>
+<a class="btn button-variant-2" href="#contact">Выбрать «Старт»</a>
+</div>
+
+<div class="card-7">
+<div class="stack-8">
+<div class="row-15">
+<h3 class="disp heading-h3-4">Система</h3>
+<span class="decor-6">Оптимально для запуска</span>
+</div>
+<p class="text-p-8">Айдентика + лендинг под ключ</p>
+</div>
+<div class="disp layout-8">от 60 000 ₽</div>
+<ul class="stack-9">
+<li class="row-14"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ED9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Логотип и визуальный язык</li>
+<li class="row-14"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ED9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Гайдлайн по стилю</li>
+<li class="row-14"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ED9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Лендинг до 5 блоков</li>
+<li class="row-14"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ED9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Адаптив и базовая анимация</li>
+<li class="row-14"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ED9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Срок — от 10 дней, 3 раунда правок</li>
+</ul>
+<a class="btn button-variant-4" href="#contact">Выбрать «Систему»</a>
+</div>
+
+<div class="card-6">
+<div class="stack-8">
+<h3 class="disp heading-h3-4">Полный цикл</h3>
+<p class="text-p-7">Система, сайт и сложная анимация</p>
+</div>
+<div class="disp layout-8">от 120 000 ₽</div>
+<ul class="stack-9">
+<li class="row-14"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Всё из «Системы»</li>
+<li class="row-14"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Многостраничный сайт</li>
+<li class="row-14"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Сложная анимация интерфейсов</li>
+<li class="row-14"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Анализ конкурентов и аудитории</li>
+<li class="row-14"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Срок — от 14 дней, до 5 раундов правок в рамках концепции</li>
+</ul>
+<a class="btn button-variant-2" href="#contact">Выбрать «Полный цикл»</a>
+</div>
+
+</div>
+<p class="text-p-9">Нужна отдельная задача — афиша, презентация, вывеска, оформление соцсетей? <a href="#contact" class="link-2">Напишите</a>, пришлю расчёт.</p>
+</div>
+</section>
+
+<section id="process" class="wrap section-layout-8">
+<div class="stack-5">
+<span class="text-span-21">КАК РАБОТАЮ</span>
+<h2 class="disp heading-h2">Четыре шага без сюрпризов</h2>
+</div>
+<ol class="grid-9">
+<li class="card-8">
+<span class="disp decor-7">01</span>
+<h3 class="heading-h3-3">Бриф</h3>
+<p class="text-p-6">Короткий созвон или анкета: цели, аудитория, сроки, бюджет.</p>
 </li>
-<li style="background: #FFFFFF; border: 1px solid #DEDED7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<span class="disp" style="align-self: flex-start; font-size: 15px; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: #4ED9F2; border: 1.5px solid #111110">02</span>
-<h3 style="margin: 0; font-size: 20px; font-weight: 600">Концепция</h3>
-<p style="margin: 0; color: #3F3F3A; font-size: 16px">2–3 направления с мудбордом. Выбираем одно и фиксируем.</p>
+<li class="card-8">
+<span class="disp decor-7">02</span>
+<h3 class="heading-h3-3">Концепция</h3>
+<p class="text-p-6">2–3 направления с мудбордом. Выбираем одно и фиксируем.</p>
 </li>
-<li style="background: #FFFFFF; border: 1px solid #DEDED7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<span class="disp" style="align-self: flex-start; font-size: 15px; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: #4ED9F2; border: 1.5px solid #111110">03</span>
-<h3 style="margin: 0; font-size: 20px; font-weight: 600">Разработка</h3>
-<p style="margin: 0; color: #3F3F3A; font-size: 16px">Довожу концепцию до системы: логотип, стиль, макеты, анимация. Показываю промежуточный результат.</p>
+<li class="card-8">
+<span class="disp decor-7">03</span>
+<h3 class="heading-h3-3">Разработка</h3>
+<p class="text-p-6">Довожу концепцию до системы: логотип, стиль, макеты, анимация. Показываю промежуточный результат.</p>
 </li>
-<li style="background: #FFFFFF; border: 1px solid #DEDED7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<span class="disp" style="align-self: flex-start; font-size: 15px; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: #4ED9F2; border: 1.5px solid #111110">04</span>
-<h3 style="margin: 0; font-size: 20px; font-weight: 600">Передача</h3>
-<p style="margin: 0; color: #3F3F3A; font-size: 16px">Исходники, гайдлайн, файлы для печати и разработки. Помогаю с запуском.</p>
+<li class="card-8">
+<span class="disp decor-7">04</span>
+<h3 class="heading-h3-3">Передача</h3>
+<p class="text-p-6">Исходники, гайдлайн, файлы для печати и разработки. Помогаю с запуском.</p>
 </li>
 </ol>
-<div style="display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 16px">
-<span style="display: inline-flex; align-items: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Работаю по договору, с закрывающими документами</span></span>
-<span style="display: inline-flex; align-items: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Исходники и права передаю вам</span>
-<span style="display: inline-flex; align-items: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Всегда на связи и не срываю сроки</span>
+<div class="row-16">
+<span class="row-17"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Работаю по договору, с закрывающими документами</span></span>
+<span class="row-17"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Исходники и права передаю вам</span>
+<span class="row-17"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Всегда на связи и не срываю сроки</span>
 </div>
 </section>
 
-<section id="studios" style="background: #121211; color: #F3F3EF; padding-top: clamp(56px, 9vw, 96px); padding-bottom: clamp(56px, 9vw, 96px)">
-<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
-<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<span style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: #4ED9F2">СТУДИЯМ И АГЕНТСТВАМ</span>
-<h2 class="disp" style="margin: 0; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.08; font-weight: 600">Закрою дизайн-часть, пока вы ведёте клиента</h2>
-<p style="margin: 0; color: #B4B4AC">Работала в штате агентств и IT-компании, знаю, как устроен процесс с менеджером, разработкой и правками клиента.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
-<a class="btn" href="#contact" style="background: #4ED9F2; color: #111110">Запросить условия</a>
-<span style="font-size: 15px; color: #B4B4AC">Пришлю PDF с кейсами, ставкой и сроками</span>
+<section id="studios" class="section-layout-4">
+<div class="wrap row-18">
+<div class="stack-10">
+<span class="text-span-19">СТУДИЯМ И АГЕНТСТВАМ</span>
+<h2 class="disp heading-h2">Закрою дизайн-часть, пока вы ведёте клиента</h2>
+<p class="text-p-4">Работала в штате агентств и IT-компании, знаю, как устроен процесс с менеджером, разработкой и правками клиента.</p>
+<div class="row-19">
+<a class="btn button-variant-4" href="#contact">Запросить условия</a>
+<span class="text-span-23">Пришлю PDF с кейсами, ставкой и сроками</span>
 </div>
 </div>
-<ul style="flex: 1 1 440px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
-<li style="display: flex; gap: 14px; padding: 20px 0; border-top: 1px solid #3A3A36"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ED9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 22px; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Беру проект целиком: от концепции до макетов для разработки</span></li>
-<li style="display: flex; gap: 14px; padding: 20px 0; border-top: 1px solid #3A3A36"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ED9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 22px; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Аккуратная Figma с компонентами — разработчику не придётся гадать</span></li>
-<li style="display: flex; gap: 14px; padding: 20px 0; border-top: 1px solid #3A3A36"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ED9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 22px; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Анимацию передаю в формате, удобном для разработки</span></li>
-<li style="display: flex; gap: 14px; padding: 20px 0; border-top: 1px solid #3A3A36"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ED9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 22px; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Работаю под NDA и под вашим брендом</span></li>
-<li style="display: flex; gap: 14px; padding: 20px 0; border-top: 1px solid #3A3A36; border-bottom: 1px solid #3A3A36"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ED9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 22px; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Соблюдаю сроки и не пропадаю — вы спокойны перед клиентом</span></li>
+<ul class="stack-11">
+<li class="row-20"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ED9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon-2"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Беру проект целиком: от концепции до макетов для разработки</span></li>
+<li class="row-20"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ED9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon-2"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Аккуратная Figma с компонентами — разработчику не придётся гадать</span></li>
+<li class="row-20"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ED9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon-2"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Анимацию передаю в формате, удобном для разработки</span></li>
+<li class="row-20"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ED9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon-2"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Работаю под NDA и под вашим брендом</span></li>
+<li class="row-21"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ED9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon-2"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Соблюдаю сроки и не пропадаю — вы спокойны перед клиентом</span></li>
 </ul>
 </div>
 </section>
 
 
 
-<section aria-labelledby="faq-title" class="wrap" style="padding-top: clamp(32px, 5vw, 48px); padding-bottom: clamp(56px, 9vw, 96px); display: flex; flex-wrap: wrap; gap: 32px 64px">
-<h2 id="faq-title" class="disp" style="flex: 1 1 300px; margin: 0; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.08; font-weight: 600">Частые вопросы</h2>
-<div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column">
-<details style="border-top: 1px solid #CFCFC7; padding: 20px 0">
-<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 19px; font-weight: 600; min-height: 44px">Сколько длится проект?<span class="plus disp" aria-hidden="true" style="font-size: 26px; font-weight: 500">+</span></summary>
-<p style="margin: 12px 0 0; color: #3F3F3A">Логотип или лендинг — от 5 дней, айдентика с сайтом — от 10, полный цикл — от 14. Точный срок назову после брифа.</p>
+<section aria-labelledby="faq-title" class="wrap section-layout-9">
+<h2 id="faq-title" class="disp heading-h2-3">Частые вопросы</h2>
+<div class="stack-12">
+<details class="faq-item">
+<summary class="faq-summary">Сколько длится проект?<span class="plus disp text-span-24" aria-hidden="true">+</span></summary>
+<p class="text-p-10">Логотип или лендинг — от 5 дней, айдентика с сайтом — от 10, полный цикл — от 14. Точный срок назову после брифа.</p>
 </details>
-<details style="border-top: 1px solid #CFCFC7; padding: 20px 0">
-<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 19px; font-weight: 600; min-height: 44px">Что я получу в конце?<span class="plus disp" aria-hidden="true" style="font-size: 26px; font-weight: 500">+</span></summary>
-<p style="margin: 12px 0 0; color: #3F3F3A">Исходники, логотип во всех форматах, гайдлайн, макеты, файлы для печати и анимацию — всё, что входит в пакет.</p>
+<details class="faq-item">
+<summary class="faq-summary">Что я получу в конце?<span class="plus disp text-span-24" aria-hidden="true">+</span></summary>
+<p class="text-p-10">Исходники, логотип во всех форматах, гайдлайн, макеты, файлы для печати и анимацию — всё, что входит в пакет.</p>
 </details>
-<details style="border-top: 1px solid #CFCFC7; padding: 20px 0">
-<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 19px; font-weight: 600; min-height: 44px">Можно заказать только логотип или только сайт?<span class="plus disp" aria-hidden="true" style="font-size: 26px; font-weight: 500">+</span></summary>
-<p style="margin: 12px 0 0; color: #3F3F3A">Да, это пакет «Старт». Позже его легко дорастить до полной системы — без переделки с нуля.</p>
+<details class="faq-item">
+<summary class="faq-summary">Можно заказать только логотип или только сайт?<span class="plus disp text-span-24" aria-hidden="true">+</span></summary>
+<p class="text-p-10">Да, это пакет «Старт». Позже его легко дорастить до полной системы — без переделки с нуля.</p>
 </details>
-<details style="border-top: 1px solid #CFCFC7; padding: 20px 0">
-<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 19px; font-weight: 600; min-height: 44px">Вы сверстаете сайт?<span class="plus disp" aria-hidden="true" style="font-size: 26px; font-weight: 500">+</span></summary>
-<p style="margin: 12px 0 0; color: #3F3F3A">Соберу на Tilda или отправлю материалы для выгрузки на ваш домен</p>
+<details class="faq-item">
+<summary class="faq-summary">Вы сверстаете сайт?<span class="plus disp text-span-24" aria-hidden="true">+</span></summary>
+<p class="text-p-10">Соберу на Tilda или отправлю материалы для выгрузки на ваш домен</p>
 </details>
-<details style="border-top: 1px solid #CFCFC7; padding: 20px 0">
-<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 19px; font-weight: 600; min-height: 44px">Как проходит оплата?<span class="plus disp" aria-hidden="true" style="font-size: 26px; font-weight: 500">+</span></summary>
-<p style="margin: 12px 0 0; color: #3F3F3A"><span> 50% до старта, 50% после утверждения</span></p>
+<details class="faq-item">
+<summary class="faq-summary">Как проходит оплата?<span class="plus disp text-span-24" aria-hidden="true">+</span></summary>
+<p class="text-p-10"><span> 50% до старта, 50% после утверждения</span></p>
 </details>
-<details style="border-top: 1px solid #CFCFC7; border-bottom: 1px solid #CFCFC7; padding: 20px 0">
-<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 19px; font-weight: 600; min-height: 44px">Вы работаете с другими городами?<span class="plus disp" aria-hidden="true" style="font-size: 26px; font-weight: 500">+</span></summary>
-<p style="margin: 12px 0 0; color: #3F3F3A">Да, работаю удалённо по всей России. Созвоны назначаю с учётом разницы во времени.</p>
+<details class="faq-item-2">
+<summary class="faq-summary">Вы работаете с другими городами?<span class="plus disp text-span-24" aria-hidden="true">+</span></summary>
+<p class="text-p-10">Да, работаю удалённо по всей России. Созвоны назначаю с учётом разницы во времени.</p>
 </details>
 </div>
 </section>
 
-<section id="contact" style="background: #4ED9F2; border-top: 1.5px solid #111110; padding-top: clamp(56px, 9vw, 96px); padding-bottom: clamp(56px, 9vw, 96px)">
-<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
-<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<h2 class="disp" style="margin: 0; font-size: clamp(32px, 4vw, 56px); line-height: 1.05; font-weight: 600">Расскажите <br class="br-d">о проекте</h2>
-<p style="margin: 0; font-size: 18px">Отвечу и предложу следующий шаг. Удобнее в мессенджере — пишите напрямую.</p>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<a class="clink" href="https://t.me/advadda" style="display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 0 20px; background: #FFFFFF; border: 1.5px solid #111110; border-radius: 18px; text-decoration: none; color: #111110">
+<section id="contact" class="section-layout-10">
+<div class="wrap row-18">
+<div class="stack-13">
+<h2 class="disp heading-h2-4">Расскажите <br class="br-d">о проекте</h2>
+<p class="text-p-11">Отвечу и предложу следующий шаг. Удобнее в мессенджере — пишите напрямую.</p>
+<div class="stack-14">
+<a class="clink row-22" href="https://t.me/advadda">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"></path><path d="M22 2l-7 20-4-9-9-4z"></path></svg>
-<span style="flex-grow: 1; font-weight: 600">Telegram</span><span class="clink-val" style="color: #3F3F3A">@advadda</span>
+<span class="text-span-25">Telegram</span><span class="clink-val text-span-26">@advadda</span>
 </a>
 
 
-<a class="clink" href="mailto:anaosipovna@yandex.ru" style="display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 0 20px; background: #FFFFFF; border: 1.5px solid #111110; border-radius: 18px; text-decoration: none; color: #111110">
+<a class="clink row-22" href="mailto:anaosipovna@yandex.ru">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
-<span style="flex-grow: 1; font-weight: 600">Почта</span><span class="clink-val" style="color: #3F3F3A">anaosipovna@yandex.ru</span>
+<span class="text-span-25">Почта</span><span class="clink-val text-span-26">anaosipovna@yandex.ru</span>
 </a>
 </div>
 
 </div>
 
-<form id="lead-form" aria-label="Заявка на проект" style="flex: 1 1 460px; min-width: 0; background: #FFFFFF; border: 1.5px solid #111110; border-radius: 28px; padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; gap: 20px">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<label for="f-name" style="font-size: 15px; font-weight: 600">Имя</label>
-<input id="f-name" name="name" class="field" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+<form id="lead-form" method="post" action="#contact" aria-label="Заявка на проект" class="contact-form">
+<div class="grid-10">
+<div class="stack-8">
+<label for="f-name" class="text-span-22">Имя *</label>
+<input id="f-name" name="name" required maxlength="100" class="field" type="text" autocomplete="name" placeholder="Как к вам обращаться">
 </div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<label for="f-contact" style="font-size: 15px; font-weight: 600">Как с вами связаться</label>
-<input id="f-contact" name="contact" class="field" type="text" placeholder="Телефон, почта или ник">
+<div class="stack-8">
+<label for="f-contact" class="text-span-22">Как с вами связаться *</label>
+<input id="f-contact" name="contact" required maxlength="150" class="field" type="text" placeholder="Телефон, почта или ник">
 </div>
 </div>
-<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
-<legend style="font-size: 15px; font-weight: 600; margin-bottom: 10px; padding: 0">Что нужно</legend>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<fieldset class="stack-15">
+<legend class="text-legend">Что нужно</legend>
+<div class="row-23">
 <label class="chip"><input type="checkbox" name="need" value="identity">Айдентика</label>
 <label class="chip"><input type="checkbox" name="need" value="site">Сайт</label>
 <label class="chip"><input type="checkbox" name="need" value="motion">Моушн</label>
@@ -522,8 +505,8 @@ input,select,textarea,button{font:inherit}
 <label class="chip"><input type="checkbox" name="need" value="subcontract">Субподряд для студии</label>
 </div>
 </fieldset>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<label for="f-budget" style="font-size: 15px; font-weight: 600">Бюджет</label>
+<div class="stack-8">
+<label for="f-budget" class="text-span-22">Бюджет</label>
 <select id="f-budget" name="budget" class="field">
 <option>Пока не знаю</option>
 <option>до 30 000 ₽</option>
@@ -532,55 +515,45 @@ input,select,textarea,button{font:inherit}
 <option>больше 150 000 ₽</option>
 </select>
 </div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<label for="f-msg" style="font-size: 15px; font-weight: 600">Пара слов о задаче</label>
-<textarea id="f-msg" name="message" class="field" rows="4" placeholder="Что за проект, к какому сроку, есть ли примеры, которые нравятся" style="resize: vertical"></textarea>
+<div class="stack-8">
+<label for="f-msg" class="text-span-22">Пара слов о задаче *</label>
+<textarea id="f-msg" name="message" required maxlength="1500" class="field field-variant" rows="4" placeholder="Что за проект, к какому сроку, есть ли примеры, которые нравятся"></textarea>
 </div>
-<button type="submit" class="btn" style="background: #111110; color: #F3F3EF; border: 0; cursor: pointer; align-self: stretch">Отправить заявку</button>
-<p style="margin: 0; font-size: 13px; color: #55554F">Нажимая кнопку, вы соглашаетесь с <a href="#privacy" style="color: #111110">политикой обработки персональных данных</a>.</p>
+<div hidden aria-hidden="true"><label for="f-website">Не заполняйте это поле</label><input id="f-website" type="text" name="website" tabindex="-1" autocomplete="off"></div>
+<button type="submit" id="lead-mail" disabled class="btn button-variant-5">Открыть черновик письма</button>
+<button type="button" id="lead-email" class="btn form-copy" hidden>Открыть черновик письма</button>
+<button type="button" id="lead-copy" class="btn form-copy" hidden>Скопировать заявку для Telegram</button>
+<p class="form-note" id="lead-note">* Обязательные поля. Форма готовит черновик, не отправляет данные автоматически. Отправьте письмо в почтовом приложении или вставьте текст в <a href="https://t.me/advadda">Telegram</a>.</p>
+<p class="form-note"><a href="privacy.html">Как используются ваши данные</a></p>
+<p id="lead-status" class="form-status" role="status" aria-live="polite"></p>
+<div id="lead-preview" class="form-preview" hidden>
+<label for="lead-text">Текст заявки</label>
+<textarea id="lead-text" class="field" rows="6" readonly></textarea>
+<a href="https://t.me/advadda">Открыть Telegram</a>
+</div>
+<noscript><p class="form-note">Без JavaScript напишите напрямую по контактам слева.</p></noscript>
 </form>
 </div>
 </section>
 
-<footer id="privacy" style="background: #121211; color: #F3F3EF">
-<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; padding-top: 32px; padding-bottom: 32px; font-size: 15px">
-<div style="display: flex; align-items: center; gap: 8px">
-<span class="disp" style="font-size: 20px; font-weight: 600">advadda</span>
-<span style="width: 10px; height: 10px; border-radius: 50%; background: #4ED9F2"></span>
+</main>
+<footer class="site-footer">
+<div class="wrap row-24">
+<div class="row-25">
+<span class="disp text-span-27">advadda</span>
+<span class="text-span-28"></span>
 </div>
-<span style="color: #B4B4AC">© 2026 Анна Осипова · Красноярск</span>
-<nav aria-label="Ссылки в подвале" style="display: flex; flex-wrap: wrap; gap: 0 24px">
-<a href="https://www.behance.net/advadda" style="color: #F3F3EF; min-height: 44px; display: inline-flex; align-items: center">Behance</a>
-<a href="https://dprofile.ru/advadda" style="color: #F3F3EF; min-height: 44px; display: inline-flex; align-items: center">Dprofile</a>
-<a href="#privacy" style="color: #F3F3EF; min-height: 44px; display: inline-flex; align-items: center">Политика конфиденциальности</a>
+<span class="text-span-29">© 2026 Анна Осипова · Красноярск</span>
+<nav aria-label="Ссылки в подвале" class="row-26">
+<a href="https://www.behance.net/advadda" class="row-27">Behance</a>
+<a href="https://dprofile.ru/advadda" class="row-27">Dprofile</a>
+<a href="privacy.html" class="row-27">Политика конфиденциальности</a>
 </nav>
 </div>
 </footer>
 
 </div>
-<script>
-(function () {
-  var form = document.getElementById('lead-form');
-  if (!form) return;
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
-    var needs = Array.prototype.map.call(form.querySelectorAll('input[name="need"]:checked'), function (c) {
-      return c.parentNode.textContent.trim();
-    });
-    var body = [
-      'Имя: ' + v('f-name'),
-      'Контакт: ' + v('f-contact'),
-      'Что нужно: ' + (needs.length ? needs.join(', ') : '—'),
-      'Бюджет: ' + v('f-budget'),
-      '',
-      v('f-msg')
-    ].join('\n');
-    window.location.href = 'mailto:anaosipovna@yandex.ru'
-      + '?subject=' + encodeURIComponent('Заявка с сайта advadda.ru')
-      + '&body=' + encodeURIComponent(body);
-  });
-})();
-</script>
+<script src="assets/js/lead-config.js" defer></script>
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>
