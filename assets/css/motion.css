@@ -1,0 +1,187 @@
+/* Motion layer: real portfolio imagery, one-shot editorial reveals,
+   no layout animation, no hidden content and no external dependencies. */
+:root {
+  --motion-ease: cubic-bezier(.22, 1, .36, 1);
+  --motion-time: 620ms;
+}
+
+/* Kinetic identity; the title remains real text. */
+.home #top .heading-h1,
+.case .heading-h1-2 {
+  animation: motion-title 640ms var(--motion-ease) both;
+}
+.home #top .heading-h1 .text-span-2 {
+  display: inline-block;
+  transform-origin: left center;
+  animation: motion-word 840ms 130ms var(--motion-ease) both;
+}
+@keyframes motion-title {
+  from { transform: translateY(14px); }
+  to { transform: translateY(0); }
+}
+@keyframes motion-word {
+  0% { transform: translateX(8px) skewX(-5deg) scaleX(.95); }
+  65% { transform: translateX(0) skewX(2deg) scaleX(1.02); }
+  100% { transform: none; }
+}
+.site-header .row-2 .text-span,
+.site-header .row-2 .decor {
+  transition: transform 360ms var(--motion-ease);
+}
+.site-header .row-2 .decor { transform-origin: left center; }
+.site-header .row-2:focus-visible .text-span { transform: translateY(-2px); }
+.site-header .row-2:focus-visible .decor { transform: scaleX(1.9); }
+.home #top .grid > :is(.card, .card-2, .card-3, .card-4) {
+  animation: motion-rise 680ms var(--motion-ease) both;
+}
+.home #top .grid > .card-2 { animation-delay: 70ms; }
+.home #top .grid > .card-3 { animation-delay: 140ms; }
+.home #top .grid > .card-4 { animation-delay: 210ms; }
+/* Decorative motion finishes on its own within five seconds. */
+.home #top .spin { animation-duration: 4.5s; animation-iteration-count: 1; }
+.home #top .travel { animation-duration: 2.2s; animation-iteration-count: 2; animation-fill-mode: both; }
+.home #top .blink { animation-duration: .9s; animation-iteration-count: 5; }
+
+/* Projects in the first screen: small, linked real project fragments. */
+.motion-gallery {
+  flex: 1 1 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.motion-gallery-link {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.motion-gallery-media,
+.motion-preview {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-card);
+  background: var(--color-placeholder);
+}
+.motion-gallery-media { border-radius: 16px; }
+.motion-gallery-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.motion-gallery-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.motion-gallery-caption svg { flex: 0 0 16px; transition: transform 360ms var(--motion-ease); }
+.motion-gallery-media img,
+.motion-preview > .project-image {
+  transition: transform var(--motion-time) var(--motion-ease);
+  transform-origin: center;
+}
+.motion-preview > .project-image { border-radius: 0; }
+.motion-preview-alt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100% !important;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity 420ms ease, transform var(--motion-time) var(--motion-ease);
+  pointer-events: none;
+}
+.motion-game { --preview-transform: scale(1.055) translateX(-1%); }
+.motion-festival { --preview-transform: scale(1.065) translateX(1.1%); }
+.motion-gift { --preview-transform: scale(1.055); }
+.motion-site { --preview-transform: scale(1.06) translateY(-1%); }
+.motion-gallery-link:focus-visible .motion-gallery-media img,
+.case-card:focus-within .motion-preview > .project-image {
+  transform: var(--preview-transform, scale(1.055));
+}
+.case-card:focus-within .motion-preview-alt { opacity: 1; transform: scale(1); }
+.motion-gallery-link:focus-visible .motion-gallery-caption svg { transform: translate(2px, -2px); }
+
+@media (hover: hover) and (pointer: fine) {
+  .site-header .row-2:hover .text-span { transform: translateY(-2px); }
+  .site-header .row-2:hover .decor { transform: scaleX(1.9); }
+  .motion-gallery-link:hover .motion-gallery-media img,
+  .motion-preview:hover > .project-image { transform: var(--preview-transform, scale(1.055)); }
+  .motion-preview:hover .motion-preview-alt { opacity: 1; transform: scale(1); }
+  .motion-gallery-link:hover .motion-gallery-caption svg { transform: translate(2px, -2px); }
+}
+.case-card[id] { scroll-margin-block-start: 24px; }
+
+/* Visible by default; intersection triggers finite, staggered movements. */
+.motion-revealed {
+  animation: motion-rise var(--motion-time) var(--motion-ease) both;
+}
+.case-card.motion-revealed { animation: none; }
+.case-card.motion-revealed > .motion-preview,
+.case-card.motion-revealed > .row-11,
+.case-card.motion-revealed > .heading-h3,
+.case-card.motion-revealed > .grid-4 > div {
+  animation: motion-rise var(--motion-time) var(--motion-ease) both;
+}
+.case-card.motion-revealed > .row-11 { animation-delay: 65ms; }
+.case-card.motion-revealed > .heading-h3 { animation-delay: 110ms; }
+.case-card.motion-revealed > .grid-4 > div:nth-child(1) { animation-delay: 150ms; }
+.case-card.motion-revealed > .grid-4 > div:nth-child(2) { animation-delay: 200ms; }
+.case-card.motion-revealed > .grid-4 > div:nth-child(3) { animation-delay: 250ms; }
+.motion-gallery-link.motion-revealed:nth-child(2),
+.case .grid-12 > :nth-child(2).motion-revealed,
+.case .grid-13 > :nth-child(2).motion-revealed,
+.case .grid-6 > :nth-child(2).motion-revealed { animation-delay: 70ms; }
+.motion-gallery-link.motion-revealed:nth-child(3),
+.case .grid-13 > :nth-child(3).motion-revealed,
+.case .grid-6 > :nth-child(3).motion-revealed { animation-delay: 140ms; }
+.motion-gallery-link.motion-revealed:nth-child(4) { animation-delay: 210ms; }
+@keyframes motion-rise {
+  from { transform: translateY(12px); }
+  to { transform: translateY(0); }
+}
+
+/* If JS is unavailable, the marquee is readable instead of unstoppable. */
+.section-layout-3:has(#marquee-toggle[hidden]) .marquee-track {
+  animation: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  gap: 12px 24px;
+  padding-inline: 16px;
+}
+.section-layout-3:has(#marquee-toggle[hidden]) .marquee-track [aria-hidden=true] { display: none; }
+
+@media (max-width: 760px) {
+  .motion-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .motion-gallery-caption { font-size: 13px; }
+}
+
+/* Keep navigation, project content and preview imagery fully usable. */
+@media (prefers-reduced-motion: reduce) {
+  .home #top .heading-h1,
+  .case .heading-h1-2,
+  .home #top .heading-h1 .text-span-2,
+  .home #top .grid > :is(.card, .card-2, .card-3, .card-4),
+  .motion-revealed,
+  .case-card.motion-revealed > .motion-preview,
+  .case-card.motion-revealed > .row-11,
+  .case-card.motion-revealed > .heading-h3,
+  .case-card.motion-revealed > .grid-4 > div { animation: none !important; }
+  .site-header .row-2 .text-span,
+  .site-header .row-2 .decor,
+  .motion-gallery-media img,
+  .motion-preview > .project-image,
+  .motion-preview-alt,
+  .motion-gallery-caption svg { transition: none !important; transform: none !important; }
+}

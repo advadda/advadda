@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/motion.css">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -138,6 +139,24 @@
 </div>
 </div>
 </div>
+<nav class="motion-gallery" aria-label="Фрагменты проектов">
+  <a class="motion-gallery-link motion-game" href="#project-game" data-motion-reveal>
+    <span class="motion-gallery-media"><img loading="lazy" decoding="async" src="img/game-480.webp" width="778" height="507" alt=""></span>
+    <span class="motion-gallery-caption">Игровой интерфейс<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
+  </a>
+  <a class="motion-gallery-link motion-festival" href="#project-festival" data-motion-reveal>
+    <span class="motion-gallery-media"><img loading="lazy" decoding="async" src="img/festival-480.webp" width="778" height="507" alt=""></span>
+    <span class="motion-gallery-caption">Айдентика фестиваля<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
+  </a>
+  <a class="motion-gallery-link motion-gift" href="#project-gift" data-motion-reveal>
+    <span class="motion-gallery-media"><img loading="lazy" decoding="async" src="img/gift-cover-480.webp" width="1200" height="800" alt=""></span>
+    <span class="motion-gallery-caption">Упаковка и мерч<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
+  </a>
+  <a class="motion-gallery-link motion-site" href="#project-site" data-motion-reveal>
+    <span class="motion-gallery-media"><img loading="lazy" decoding="async" src="img/rjcda-480.webp" width="778" height="507" alt=""></span>
+    <span class="motion-gallery-caption">Дизайн сайта<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
+  </a>
+</nav>
 </section>
 
 <section aria-label="Коротко обо мне" class="section-layout-2">
@@ -186,8 +205,10 @@
 
 <div class="grid-3">
 
-<article class="case-card">
-<img loading="lazy" decoding="async" src="img/game.webp" srcset="img/game-480.webp 480w, img/game.webp 778w" sizes="(max-width: 1030px) calc(100vw - 32px), 564px" width="778" height="507" alt="Логотип игры «Доставить за 60 секунд» и её стартовый экран на смартфоне" class="project-image">
+<article id="project-game" class="case-card motion-game" data-motion-reveal>
+<div class="motion-preview">
+  <img loading="lazy" decoding="async" src="img/game.webp" srcset="img/game-480.webp 480w, img/game.webp 778w" sizes="(max-width: 1030px) calc(100vw - 32px), 564px" width="778" height="507" alt="Логотип игры «Доставить за 60 секунд» и её стартовый экран на смартфоне" class="project-image">
+</div>
 <div class="row-11">
 <span class="text-span-20">Интерфейс</span>
 <span class="text-span-20">Моушн</span>
@@ -204,8 +225,10 @@
 </a>
 </article>
 
-<article class="case-card">
-<img loading="lazy" decoding="async" src="img/festival.webp" srcset="img/festival-480.webp 480w, img/festival.webp 778w" sizes="(max-width: 1030px) calc(100vw - 32px), 564px" width="778" height="507" alt="Сцена городского фестиваля семьи и творчества с логотипом фестиваля, флагами и баннерами" class="project-image">
+<article id="project-festival" class="case-card motion-festival" data-motion-reveal>
+<div class="motion-preview">
+  <img loading="lazy" decoding="async" src="img/festival.webp" srcset="img/festival-480.webp 480w, img/festival.webp 778w" sizes="(max-width: 1030px) calc(100vw - 32px), 564px" width="778" height="507" alt="Сцена городского фестиваля семьи и творчества с логотипом фестиваля, флагами и баннерами" class="project-image">
+</div>
 <div class="row-11">
 <span class="text-span-20">Айдентика</span>
 <span class="text-span-20">Носители</span>
@@ -222,8 +245,11 @@
 </a>
 </article>
 
-<article class="case-card">
-<img loading="lazy" decoding="async" src="img/gift-cover.webp" srcset="img/gift-cover-480.webp 480w, img/gift-cover.webp 1200w" sizes="(max-width: 1030px) calc(100vw - 32px), 564px" width="1200" height="800" alt="Открытая чёрная коробка набора «Аромат инноваций» со свечами в каменных формах и крупный план свечей" class="project-image">
+<article id="project-gift" class="case-card motion-gift" data-motion-reveal>
+<div class="motion-preview">
+  <img loading="lazy" decoding="async" src="img/gift-cover.webp" srcset="img/gift-cover-480.webp 480w, img/gift-cover.webp 1200w" sizes="(max-width: 1030px) calc(100vw - 32px), 564px" width="1200" height="800" alt="Открытая чёрная коробка набора «Аромат инноваций» со свечами в каменных формах и крупный план свечей" class="project-image">
+  <img class="motion-preview-alt" loading="lazy" decoding="async" src="img/gift-candle.webp" width="406" height="463" alt="" aria-hidden="true">
+</div>
 <div class="row-11">
 <span class="text-span-20">Упаковка</span>
 <span class="text-span-20">Мерч</span>
@@ -240,8 +266,10 @@
 </a>
 </article>
 
-<article class="case-card">
-<img loading="lazy" decoding="async" src="img/rjcda.webp" srcset="img/rjcda-480.webp 480w, img/rjcda.webp 778w" sizes="(max-width: 1030px) calc(100vw - 32px), 564px" width="778" height="507" alt="Главная страница сайта агентства по развитию российско-японского сотрудничества на десктопе и в узкой версии" class="project-image">
+<article id="project-site" class="case-card motion-site" data-motion-reveal>
+<div class="motion-preview">
+  <img loading="lazy" decoding="async" src="img/rjcda.webp" srcset="img/rjcda-480.webp 480w, img/rjcda.webp 778w" sizes="(max-width: 1030px) calc(100vw - 32px), 564px" width="778" height="507" alt="Главная страница сайта агентства по развитию российско-японского сотрудничества на десктопе и в узкой версии" class="project-image">
+</div>
 <div class="row-11">
 <span class="text-span-20">Веб</span>
 <span class="text-span-20">Tilda</span>
@@ -555,5 +583,6 @@
 </div>
 <script src="assets/js/lead-config.js" defer></script>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/motion.js" defer></script>
 </body>
 </html>
