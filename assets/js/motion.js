@@ -5,6 +5,9 @@
   if (!('IntersectionObserver' in window) || preference.matches) return;
   const targets = document.querySelectorAll([
     '[data-motion-reveal]',
+    '#process > .stack-5',
+    '#process .card-8',
+    '#process .row-16',
     '.case .grid-12 > img',
     '.case .stack-17',
     '.case .text-p-13',

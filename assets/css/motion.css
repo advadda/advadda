@@ -258,3 +258,83 @@
   .section-layout-9 .faq-summary .plus::after { transition: none !important; }
   .section-layout-9 details[open] > .text-p-10 { animation: none !important; }
 }
+
+/* Process / four steps: finite timeline, sequenced on viewport entry. */
+#process .card-8 {
+  position: relative;
+  --process-delay: 0ms;
+  transition: border-color 240ms ease, transform 340ms var(--motion-ease);
+}
+/* Segmented rail follows the cards when the grid wraps on narrow screens. */
+#process .card-8::before,
+#process .card-8::after {
+  content: "";
+  position: absolute;
+  inset-inline: 28px;
+  inset-block-start: 13px;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  pointer-events: none;
+}
+#process .card-8::before { background: var(--color-border); }
+#process .card-8::after {
+  background: var(--color-accent);
+  transform-origin: left center;
+}
+#process .card-8 > .decor-7 {
+  transform-origin: center;
+  transition: transform 340ms var(--motion-ease);
+}
+#process .card-8.motion-revealed {
+  animation: process-card-in 560ms var(--process-delay) var(--motion-ease) backwards;
+}
+#process .card-8.motion-revealed::after {
+  animation: process-rail-in 580ms var(--process-delay) var(--motion-ease) backwards;
+}
+#process .card-8.motion-revealed > .decor-7 {
+  animation: process-number-in 480ms var(--process-delay) var(--motion-ease) backwards;
+}
+@media (min-width: 760px) {
+  #process .card-8:nth-child(2) { --process-delay: 90ms; }
+  #process .card-8:nth-child(3) { --process-delay: 180ms; }
+  #process .card-8:nth-child(4) { --process-delay: 270ms; }
+}
+@keyframes process-card-in {
+  from { opacity: .7; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes process-rail-in {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes process-number-in {
+  from { transform: translateY(4px) scale(.92); }
+  to { transform: none; }
+}
+/* The guarantees below the steps get a small, single checkmark stroke reveal. */
+#process .row-16.motion-revealed { animation: none; }
+#process .row-16.motion-revealed .row-17 svg path {
+  stroke-dasharray: 24;
+  animation: process-check-in 460ms var(--motion-ease) backwards;
+}
+#process .row-16.motion-revealed .row-17:nth-child(2) svg path { animation-delay: 80ms; }
+#process .row-16.motion-revealed .row-17:nth-child(3) svg path { animation-delay: 160ms; }
+@keyframes process-check-in {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+@media (hover: hover) and (pointer: fine) {
+  #process .card-8:hover { border-color: var(--color-ink); transform: translateY(-3px); }
+  #process .card-8:hover > .decor-7 { transform: scale(1.055); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #process .card-8,
+  #process .card-8::after,
+  #process .card-8 > .decor-7,
+  #process .row-16 .row-17 svg path {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
